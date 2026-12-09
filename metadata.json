@@ -1,0 +1,6 @@
+{
+  "name": "MEBBİS EBYS Otomasyon Stüdyosu",
+  "description": "Hafta içi her gün 08.30'da MEBBİS üzerinden EBYS modülünü açan, yeni gelen yazıları kontrol edip bildirim gönderen Python Selenium otomasyon üreticisi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
