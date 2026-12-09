@@ -422,10 +422,10 @@ export function CodeWorkspace({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 border-t border-slate-100 text-xs text-slate-600">
           <div className="space-y-1.5">
             <div className="font-semibold text-slate-900">
-              Yöntem A: Tek Dosya index.html ile Doğrudan Yayın
+              Yöntem A: Hazır Tek Dosya index.html ile Doğrudan Yayın
             </div>
             <p className="leading-relaxed">
-              <strong>GitHub Pages Paketi (.zip)</strong> içindeki <code className="px-1 py-0.5 bg-slate-100 rounded text-slate-900">index.html</code> ve <code className="px-1 py-0.5 bg-slate-100 rounded text-slate-900">.nojekyll</code> dosyalarını yeni bir GitHub deposuna yükleyin. Ardından <strong>Settings → Pages</strong> bölümünden <strong>Deploy from a branch (main / root)</strong> seçerek yayınlayın.
+              Projede hazır <code className="px-1 py-0.5 bg-slate-100 rounded text-slate-900">docs/index.html</code> dosyası oluşturulmuştur veya yukarıdan <strong>GitHub Pages Paketi (.zip)</strong> indirebilirsiniz. <strong>Settings → Pages</strong> bölümünden <strong>Deploy from a branch (main / docs)</strong> ya da tek dosyalık depoda <strong>(main / root)</strong> seçerek derleme olmadan yayınlayın.
             </p>
           </div>
 

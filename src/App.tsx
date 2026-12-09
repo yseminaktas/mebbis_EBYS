@@ -43,7 +43,24 @@ function loadSavedConfig(): AutomationConfig {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_CONFIG;
-    return { ...DEFAULT_CONFIG, ...JSON.parse(raw) };
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return DEFAULT_CONFIG;
+    return {
+      ...DEFAULT_CONFIG,
+      ...parsed,
+      weekdays:
+        Array.isArray(parsed.weekdays) && parsed.weekdays.length > 0
+          ? parsed.weekdays
+          : DEFAULT_CONFIG.weekdays,
+      ebysKeywords:
+        typeof parsed.ebysKeywords === 'string'
+          ? parsed.ebysKeywords
+          : DEFAULT_CONFIG.ebysKeywords,
+      incomingSelectorHint:
+        typeof parsed.incomingSelectorHint === 'string'
+          ? parsed.incomingSelectorHint
+          : DEFAULT_CONFIG.incomingSelectorHint,
+    };
   } catch {
     return DEFAULT_CONFIG;
   }
