@@ -4,6 +4,10 @@ import { CodeWorkspace } from './components/CodeWorkspace';
 import { ConfigPanel } from './components/ConfigPanel';
 import type { AutomationConfig, FileTabId, WeekdayCode } from './types/automation';
 import { generateAutomationBundle } from './utils/scriptGenerators';
+import {
+  generateGithubPagesReadme,
+  generateStandaloneHtml,
+} from './utils/standaloneHtmlGenerator';
 import { createZipBlob } from './utils/zipBuilder';
 
 const STORAGE_KEY = 'mebbis_ebys_config_v1';
@@ -85,6 +89,25 @@ export default function App() {
     triggerDownload(zipBlob, 'mebbis_ebys_otomasyon.zip');
   };
 
+  const handleDownloadStandaloneHtml = () => {
+    const htmlContent = generateStandaloneHtml(config);
+    triggerDownload(
+      new Blob([htmlContent], { type: 'text/html;charset=utf-8' }),
+      'index.html'
+    );
+  };
+
+  const handleDownloadGithubPagesZip = () => {
+    const htmlContent = generateStandaloneHtml(config);
+    const readmeContent = generateGithubPagesReadme();
+    const zipBlob = createZipBlob([
+      { name: 'index.html', content: htmlContent },
+      { name: '.nojekyll', content: '' },
+      { name: 'README.md', content: readmeContent },
+    ]);
+    triggerDownload(zipBlob, 'mebbis_ebys_github_pages.zip');
+  };
+
   const daySummary =
     config.weekdays.length === 5 &&
     ['MON', 'TUE', 'WED', 'THU', 'FRI'].every((d) => config.weekdays.includes(d as WeekdayCode))
@@ -135,10 +158,10 @@ export default function App() {
               Python Kodu
             </a>
             <a
-              href="#kurulum"
+              href="#github-pages"
               className="hover:text-slate-900 transition-colors whitespace-nowrap shrink-0"
             >
-              Kurulum
+              GitHub Pages
             </a>
           </nav>
 
@@ -190,6 +213,8 @@ export default function App() {
             activeTab={activeTab}
             onTabChange={setActiveTab}
             onDownloadFile={handleDownloadSingleFile}
+            onDownloadStandaloneHtml={handleDownloadStandaloneHtml}
+            onDownloadGithubPagesZip={handleDownloadGithubPagesZip}
           />
         </div>
       </main>

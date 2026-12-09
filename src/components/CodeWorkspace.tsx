@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, Copy, Download, Play, ShieldCheck } from 'lucide-react';
+import { Check, Copy, Download, FileCode2, Globe, Play, ShieldCheck } from 'lucide-react';
 import type {
   AutomationConfig,
   FileTabId,
@@ -13,6 +13,8 @@ interface CodeWorkspaceProps {
   activeTab: FileTabId;
   onTabChange: (tab: FileTabId) => void;
   onDownloadFile: (fileName: string, content: string) => void;
+  onDownloadStandaloneHtml: () => void;
+  onDownloadGithubPagesZip: () => void;
 }
 
 function buildInitialSteps(config: AutomationConfig): SimulationStep[] {
@@ -78,6 +80,8 @@ export function CodeWorkspace({
   activeTab,
   onTabChange,
   onDownloadFile,
+  onDownloadStandaloneHtml,
+  onDownloadGithubPagesZip,
 }: CodeWorkspaceProps) {
   const [copiedTab, setCopiedTab] = useState<FileTabId | null>(null);
   const [simSteps, setSimSteps] = useState<SimulationStep[]>(() => buildInitialSteps(config));
@@ -372,6 +376,65 @@ export function CodeWorkspace({
             </div>
             <p className="text-xs text-slate-600 mt-1 font-mono bg-slate-50 border border-slate-200 rounded-lg px-3 py-2">
               {bundle.schedulerFileName}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* HTML Uygulaması ve GitHub Pages Yayını */}
+      <section
+        id="github-pages"
+        className="bg-white border border-slate-200 rounded-xl px-6 py-5 space-y-5"
+      >
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="flex items-start gap-3 max-w-2xl">
+            <Globe className="w-5 h-5 text-blue-700 shrink-0 mt-0.5" aria-hidden="true" />
+            <div>
+              <h2 className="text-base font-semibold text-slate-900">
+                04. HTML Uygulaması ve GitHub Pages Yayını
+              </h2>
+              <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                Uygulamayı herhangi bir Node.js veya derleme adımı gerektirmeyen tek dosyalık <code className="px-1 py-0.5 bg-slate-100 rounded text-slate-900">index.html</code> olarak dışa aktarın ve doğrudan GitHub Pages üzerinde yayınlayın.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={onDownloadStandaloneHtml}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-800 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            >
+              <FileCode2 className="w-3.5 h-3.5 text-blue-700" aria-hidden="true" />
+              <span>index.html İndir</span>
+            </button>
+            <button
+              type="button"
+              onClick={onDownloadGithubPagesZip}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            >
+              <Download className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>GitHub Pages Paketi (.zip)</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 border-t border-slate-100 text-xs text-slate-600">
+          <div className="space-y-1.5">
+            <div className="font-semibold text-slate-900">
+              Yöntem A: Tek Dosya index.html ile Doğrudan Yayın
+            </div>
+            <p className="leading-relaxed">
+              <strong>GitHub Pages Paketi (.zip)</strong> içindeki <code className="px-1 py-0.5 bg-slate-100 rounded text-slate-900">index.html</code> ve <code className="px-1 py-0.5 bg-slate-100 rounded text-slate-900">.nojekyll</code> dosyalarını yeni bir GitHub deposuna yükleyin. Ardından <strong>Settings → Pages</strong> bölümünden <strong>Deploy from a branch (main / root)</strong> seçerek yayınlayın.
+            </p>
+          </div>
+
+          <div className="space-y-1.5">
+            <div className="font-semibold text-slate-900">
+              Yöntem B: Kaynak Koddan Otomatik GitHub Actions
+            </div>
+            <p className="leading-relaxed">
+              Projede <code className="px-1 py-0.5 bg-slate-100 rounded text-slate-900">vite.config.ts (base: &apos;./&apos;)</code> ve <code className="px-1 py-0.5 bg-slate-100 rounded text-slate-900">.github/workflows/deploy.yml</code> hazırdır. Depoyu GitHub&apos;a gönderip <strong>Settings → Pages → GitHub Actions</strong> seçtiğinizde her güncellemede otomatik derlenip yayınlanır.
             </p>
           </div>
         </div>
